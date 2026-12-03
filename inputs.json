@@ -1,0 +1,153 @@
+{
+  "tools": [
+    {
+      "holder": "H7",
+      "edge": "E1",
+      "budget": 20
+    },
+    {
+      "holder": "H7",
+      "edge": "E2",
+      "budget": 28
+    },
+    {
+      "holder": "H9",
+      "edge": "E3",
+      "budget": 17
+    }
+  ],
+  "machineWire": [
+    {
+      "id": "m1",
+      "unit": "left",
+      "boot": "a1",
+      "edge": "E1",
+      "counter": 13,
+      "kind": "start",
+      "order": "w4"
+    },
+    {
+      "id": "m2",
+      "unit": "right",
+      "boot": "b3",
+      "edge": "E3",
+      "spent": 4,
+      "part": "tail-1"
+    },
+    {
+      "id": "m3",
+      "unit": "left",
+      "boot": "a1",
+      "edge": "E1",
+      "counter": 18,
+      "kind": "end",
+      "order": "w4"
+    }
+  ],
+  "library": [
+    {
+      "id": "c1",
+      "kind": "returned",
+      "unit": "left",
+      "edge": "E1"
+    },
+    {
+      "id": "c2",
+      "kind": "resharpen",
+      "holder": "H7",
+      "from": "E1",
+      "edge": "E2"
+    },
+    {
+      "id": "c3",
+      "kind": "checked-out",
+      "unit": "right",
+      "edge": "E2"
+    }
+  ],
+  "trial": [
+    {
+      "id": "q1",
+      "unit": "left",
+      "edge": "E1",
+      "metal": "alloy-X",
+      "passed": true
+    },
+    {
+      "id": "q2",
+      "unit": "right",
+      "edge": "E2",
+      "metal": "alloy-X",
+      "passed": false
+    },
+    {
+      "id": "q3",
+      "unit": "right",
+      "edge": "E3",
+      "metal": "alloy-X",
+      "passed": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "w4",
+      "metal": "alloy-X",
+      "surfaces": [
+        "main",
+        "side"
+      ],
+      "sameEdge": true,
+      "uncertainUse": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "w5",
+      "metal": "alloy-X",
+      "surfaces": [
+        "back"
+      ],
+      "sameEdge": false,
+      "uncertainUse": [
+        4,
+        6
+      ]
+    }
+  ],
+  "reservations": [
+    {
+      "id": "r1",
+      "order": "w4",
+      "unit": "left",
+      "edge": "E1",
+      "surface": "main",
+      "pointRange": [
+        5,
+        8
+      ],
+      "state": "started"
+    },
+    {
+      "id": "r2",
+      "order": "w5",
+      "unit": "right",
+      "edge": "E3",
+      "surface": "back",
+      "pointRange": [
+        4,
+        6
+      ],
+      "state": "queued"
+    }
+  ],
+  "roughness": [
+    {
+      "id": "t1",
+      "order": "w4",
+      "edge": "E1",
+      "surface": "main",
+      "status": "passed"
+    }
+  ]
+}
