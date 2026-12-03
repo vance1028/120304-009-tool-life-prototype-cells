@@ -6,7 +6,7 @@
 
 `tools` 的 `edge` 是刀刃实物代次，`holder` 是可复用刀柄，`budget` 为合成寿命点。`machineWire` 记录累计点数或单件消耗，`library` 的 `returned` 和 `checked-out` 是独立的实际保管记录。`trial` 的试切合格作用于设备、刀刃及材料组合。`orders` 的 `sameEdge` 是要求关键面使用同一经试切刀刃，`uncertainUse` 为保守工况点数范围。
 
-`roughness` 为质检对已加工面的合成结果。 `reservations` 中确认上机的预留影响实物刃的剩余寿命，修正只触及明确的加工段。
+`roughness` 为现场检验对已加工面的合成结果。 `reservations` 中确认上机的预留影响实物刃的剩余寿命，修正只触及明确的加工段。
 
 ## 本地设备通讯
 
