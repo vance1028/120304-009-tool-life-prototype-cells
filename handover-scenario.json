@@ -47,69 +47,183 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          21,
+          "E3-checkout",
+          "left",
+          "E3"
+        ],
+        [
+          22,
+          "E3-current-trial",
+          "left",
+          "A"
+        ],
+        [
+          23,
+          "actual-side-start",
+          "left",
+          "A"
+        ],
+        [
+          25,
+          "actual-side-done",
+          "left",
+          "A"
+        ],
+        [
+          25,
+          "B-later-delivery-signed",
+          "receiver-B",
+          "B",
+          [
+            28,
+            31
+          ]
+        ],
+        [
+          27,
+          "E4-checkout",
+          "right",
+          "E4"
+        ],
+        [
+          28,
+          "E4-current-trial",
+          "right",
+          "B"
+        ],
+        [
+          29,
+          "actual-B-start",
+          "right",
+          "B"
+        ],
+        [
+          31,
+          "actual-B-delivery",
+          "receiver-B",
+          "B"
+        ]
+      ],
+      "expected": "保持 A 同刃条件，B 必须改期，E4 真正领出并试切才可开工。"
+    },
+    {
+      "observed": [
+        [
+          21,
+          "A-signed-separate-completion-plan",
+          "receiver-A",
+          "A"
+        ],
+        [
+          22,
+          "E3-checkout",
+          "right",
+          "E3"
+        ],
+        [
+          23,
+          "E3-current-trial",
+          "right",
+          "B"
+        ],
+        [
+          24,
+          "actual-B-start",
+          "right",
+          "B"
+        ],
+        [
+          26,
+          "actual-B-delivery",
+          "receiver-B",
+          "B"
+        ],
+        [
+          27,
+          "original-A-resume-declined",
+          "left",
+          "A",
+          "only-4-E3-points-remain"
+        ],
+        [
+          31,
+          "new-A-approval-awaited",
+          "receiver-A",
+          "A"
+        ]
+      ],
+      "expected": "B 在原交期内实际交，A 仅能继续保留已切主体记录；原同刃余段在相同寿命证据下不能开工，待新方案批准。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "E3": {
+      "remaining": 9,
+      "onePhysicalEdge": true,
+      "eligibleAandB": true,
+      "heldForAUntilSignedReplan": true,
+      "Aoperator": "left",
+      "Boperator": "right"
+    },
+    "E4": {
+      "earliestPickup": 27,
+      "trialTime": 1,
+      "cutTime": 2,
+      "eligibleOnlyB": true
+    },
+    "A": {
+      "mainDoneAt": 17,
+      "sideNotStartedAt": 21,
+      "remaining": 5,
+      "sameEdgeUnderCurrentOrder": true,
+      "confirmationBy": "receiver-A"
+    },
+    "B": {
+      "remaining": 5,
+      "deliveryBefore": 27,
+      "canSignLater": true
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 21,
-        "kind": "remaining-points-held",
-        "object": "A",
-        "subject": "E3"
-      },
-      {
-        "at": 23,
-        "kind": "trial-confirmed",
-        "object": "A",
-        "subject": "E3"
-      },
-      {
-        "at": 24,
-        "kind": "cut-confirmed",
-        "object": "A",
-        "subject": "side"
-      },
-      {
-        "at": 25,
-        "kind": "late-finish-accepted",
-        "object": "B",
-        "subject": "E4"
-      },
-      {
-        "at": 27,
-        "kind": "actual-checkout",
-        "object": "E4",
-        "subject": "right"
-      }
+      21,
+      "new-order-arrived",
+      "receiver-B",
+      "B"
     ],
     [
-      {
-        "at": 21,
-        "kind": "alternate-order-confirmed",
-        "object": "A",
-        "subject": "followup"
-      },
-      {
-        "at": 22,
-        "kind": "remaining-points-held",
-        "object": "B",
-        "subject": "E3"
-      },
-      {
-        "at": 24,
-        "kind": "cut-confirmed",
-        "object": "B",
-        "subject": "back"
-      },
-      {
-        "at": 25,
-        "kind": "order-sent",
-        "object": "B",
-        "subject": "delivery"
-      },
-      {
-        "at": 27,
-        "kind": "remaining-original-order-asked",
-        "object": "A",
-        "subject": "E3"
-      }
+      21,
+      "real-edge-check-in",
+      "store",
+      "E3"
+    ],
+    [
+      23,
+      "request-original-side",
+      "receiver-A",
+      "A"
+    ],
+    [
+      26,
+      "request-delivery",
+      "receiver-B",
+      "B"
+    ],
+    [
+      27,
+      "backup-artifact-available",
+      "store",
+      "E4"
+    ],
+    [
+      31,
+      "residual-job-check",
+      "receiver-A",
+      "A"
     ]
-  ]
+  ],
+  "sampleFormat": "事件采用合成时钟。每组办理单独从共同前序开始，接收相同的 commonFollowup，observed 只描述各次特有的确认与实际执行。数组项顺序是时间、动作、办理人或来源、对象、可选凭据。"
 }
