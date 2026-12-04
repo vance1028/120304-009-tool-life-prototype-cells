@@ -1,0 +1,115 @@
+{
+  "contracts": {
+    "edge": "E3",
+    "usePoints": 9,
+    "A": {
+      "alreadyCut": "main",
+      "sameEdge": "E3",
+      "remainingPoints": 5
+    },
+    "B": {
+      "acceptableEdges": [
+        "E3",
+        "E4"
+      ],
+      "neededPoints": 5,
+      "deliveryAt": 27
+    },
+    "E4": {
+      "earliestCheckout": 27,
+      "needsTrial": true
+    }
+  },
+  "before": [
+    {
+      "at": 17,
+      "kind": "cut-proven",
+      "object": "A",
+      "subject": "E3"
+    },
+    {
+      "at": 19,
+      "kind": "shared-use-correction",
+      "object": "E3",
+      "subject": "available-9"
+    },
+    {
+      "at": 20,
+      "kind": "pending-real-checkout",
+      "object": "E4",
+      "subject": "library"
+    },
+    {
+      "at": 21,
+      "kind": "late-new-order",
+      "object": "B",
+      "subject": "workstation"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 21,
+        "kind": "remaining-points-held",
+        "object": "A",
+        "subject": "E3"
+      },
+      {
+        "at": 23,
+        "kind": "trial-confirmed",
+        "object": "A",
+        "subject": "E3"
+      },
+      {
+        "at": 24,
+        "kind": "cut-confirmed",
+        "object": "A",
+        "subject": "side"
+      },
+      {
+        "at": 25,
+        "kind": "late-finish-accepted",
+        "object": "B",
+        "subject": "E4"
+      },
+      {
+        "at": 27,
+        "kind": "actual-checkout",
+        "object": "E4",
+        "subject": "right"
+      }
+    ],
+    [
+      {
+        "at": 21,
+        "kind": "alternate-order-confirmed",
+        "object": "A",
+        "subject": "followup"
+      },
+      {
+        "at": 22,
+        "kind": "remaining-points-held",
+        "object": "B",
+        "subject": "E3"
+      },
+      {
+        "at": 24,
+        "kind": "cut-confirmed",
+        "object": "B",
+        "subject": "back"
+      },
+      {
+        "at": 25,
+        "kind": "order-sent",
+        "object": "B",
+        "subject": "delivery"
+      },
+      {
+        "at": 27,
+        "kind": "remaining-original-order-asked",
+        "object": "A",
+        "subject": "E3"
+      }
+    ]
+  ]
+}
