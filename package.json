@@ -1,12 +1,14 @@
 {
   "name": "tool-life-prototype-cells",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "cluster": "node tools/run-cluster.mjs",
+    "demo": "node tools/demo.mjs"
   }
 }
